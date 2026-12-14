@@ -1,0 +1,12 @@
+{
+  "series": "입력 핀 관찰기",
+  "slides": [
+    {"title": "버튼을 눌렀는데\n왜 0이 찍힐까?", "labels": ["손을 뗐을 때", "버튼을 눌렀을 때"], "values": ["HIGH", "LOW"], "body": "Arduino Uno의 D2를 INPUT_PULLUP으로 설정하고 버튼을 D2와 GND 사이에 연결한 예시입니다."},
+    {"title": "버튼을 놓으면 핀이\n전원 쪽에 연결돼요", "labels": ["버튼 접점", "D2의 기본 상태"], "values": ["열림", "HIGH"], "body": "열린 버튼으로는 GND까지 전류가 흐르지 않습니다. 칩 내부의 풀업 저항이 입력 핀을 전원 전압 쪽으로 끌어올립니다."},
+    {"title": "누르는 순간\n접점이 닫힙니다", "labels": ["D2와 연결되는 곳", "digitalRead(2)"], "values": ["GND", "LOW"], "body": "버튼이 닫히면 D2가 GND에 직접 연결됩니다. 내부 풀업 저항은 전원에서 GND로 흐르는 전류를 제한합니다."},
+    {"title": "코드에서 눌림을\n판단하는 조건은?", "labels": ["digitalRead(2)의 값", "버튼 상태"], "values": ["LOW", "눌림"], "body": "이 배선에서는 digitalRead(2) == LOW일 때 눌린 상태입니다. 버튼을 떼면 다시 HIGH로 읽힙니다."}
+  ],
+  "caption": "버튼을 누르면 언제나 1일까요? 입력값은 배선과 핀 설정이 결정합니다. Uno에서 내부 풀업을 켜고 버튼으로 D2와 GND를 연결하면 버튼을 누른 순간 LOW가 됩니다.\n\n시리얼 모니터에 손을 뗐을 때와 눌렀을 때의 값을 차례로 기록해 보세요.",
+  "tags": ["전기전자", "아두이노", "풀업저항", "디지털입력"],
+  "source": "https://docs.arduino.cc/built-in-examples/digital/InputPullupSerial/"
+}
